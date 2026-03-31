@@ -1,0 +1,20 @@
+# Backend
+HabbitTracker-Backend/target/
+HabbitTracker-Backend/.mvn/wrapper/maven-wrapper.jar
+HabbitTracker-Backend/log/
+HabbitTracker-Backend/.classpath
+HabbitTracker-Backend/.project
+HabbitTracker-Backend/.settings/
+HabbitTracker-Backend/.metadata/
+
+# Frontend
+habbittracker-frontend/node_modules/
+habbittracker-frontend/dist/
+habbittracker-frontend/.env
+habbittracker-frontend/.DS_Store
+
+# IDE & OS
+.DS_Store
+.idea/
+*.iml
+.vscode/

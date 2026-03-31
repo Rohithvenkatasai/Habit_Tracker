@@ -1,0 +1,35 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: habit-tracker-backend
+    env: docker
+    dockerContext: ./HabbitTracker-Backend
+    dockerfilePath: ./HabbitTracker-Backend/Dockerfile
+    plan: free
+    region: ohio
+    branch: main
+    envVars:
+      - key: PORT
+        value: 8080
+
+  # Frontend Web Service
+  - type: web
+    name: habit-tracker-frontend
+    env: docker
+    dockerContext: ./habbittracker-frontend
+    dockerfilePath: ./habbittracker-frontend/Dockerfile
+    plan: free
+    region: ohio
+    branch: main
+    envVars:
+      - key: PORT
+        value: 80
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: habit-tracker-backend
+          envVarKey: RENDER_EXTERNAL_URL
+        # Suffix the Render URL with /api
+        # Note: Render does not dynamically concatenate strings inside fromService, 
+        # so we rely on the container injecting the Render External URL and manually suffix it in the Vite build or code
+        # In api.js we should preferably append /api there, but we already have '/api' in the fallback, so we'll need to update api.js to ensure the trailing part is managed.
